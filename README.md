@@ -37,6 +37,7 @@ Sebelum bisa pakai git, kamu perlu kasih tahu siapa kamu. Ini dilakukan **satu k
 git config --global user.email "emailkamu@gmail.com"
 git config --global user.name "Nama Kamu"
 git config --global init.defaultBranch main
+git config --global pull.rebase false
 ```
 
 Verifikasi hasilnya:
@@ -53,10 +54,15 @@ Output yang benar:
     name = Nama Kamu
 [init]
     defaultBranch = main
+[pull]
+    rebase = false
 ```
 
 > **Kenapa perlu `init.defaultBranch main`?**
 > Setiap kali buat repo baru dengan `git init`, Git perlu tahu nama branch pertamanya apa. Kalau belum di-set, warning akan muncul di tiap repo baru yang kamu buat di komputer ini. Set sekali, beres permanent.
+
+> **Kenapa perlu `pull.rebase false`?**
+> Kalau komputermu dan GitHub sama-sama punya commit baru, Git perlu tahu cara menyatukannya. Kalau belum di-set, `git pull` berhenti dengan pesan `fatal: Need to specify how to reconcile divergent branches`. Dengan setelan ini, `git pull` langsung menggabungkan keduanya (merge).
 
 ---
 
@@ -66,13 +72,18 @@ Sebelum bisa push ke GitHub, komputer kamu perlu punya "tanda pengenal" yang dik
 
 Solusinya pakai **SSH key** — daftar sekali, setelah itu push tanpa ditanya password lagi selamanya.
 
+> **Kenapa SSH lebih enak?**
+> Push berikutnya tidak perlu password, tapi tetap aman. GitHub hanya menyimpan *public key*, sedangkan *private key* tidak pernah keluar dari komputermu. Kalau komputernya hilang atau tidak dipakai lagi, hapus saja key-nya di GitHub, tanpa perlu ganti password akun.
+>
+> Di komputer yang dipakai bersama (misalnya di lab), isi passphrase saat membuat key, atau hapus key-nya setelah selesai.
+
 **Langkah 1 — Generate SSH key:**
 
 ```bash
 ssh-keygen -t ed25519 -C "emailkamu@gmail.com"
 ```
 
-Tekan Enter saja untuk semua pertanyaan (path default, passphrase kosong). Nanti terbuat dua file di `~/.ssh/`:
+Di komputer pribadi, tekan Enter saja untuk semua pertanyaan (path default, passphrase kosong). Nanti terbuat dua file di `~/.ssh/`:
 - `id_ed25519` → private key (jangan dibagikan ke siapapun)
 - `id_ed25519.pub` → public key (ini yang didaftarkan ke GitHub)
 
@@ -159,8 +170,12 @@ Ternyata ada tool namanya **GitHub CLI** (`gh`) yang melakukan hal yang sama per
 **Install sekali:**
 
 ```bash
-sudo apt install gh
+sudo apt install gh                  # Linux (Debian, Ubuntu, Raspberry Pi OS)
+winget install --id GitHub.cli       # Windows
+brew install gh                      # macOS
 ```
+
+Di Windows, tutup lalu buka lagi terminalnya setelah instalasi, supaya perintah `gh` dikenali.
 
 **Login `gh` sekali:**
 
@@ -182,7 +197,7 @@ Pilih `GitHub.com`.
 > HTTPS
   SSH
 ```
-Pilih `SSH` kalau kamu sudah punya SSH key. Kalau belum yakin, pilih `HTTPS` saja dulu, aman.
+Pilih `SSH` kalau kamu sudah punya SSH key (disarankan, lihat [bagian 2](#2-generate-credential-github)). Kalau belum yakin, pilih `HTTPS` saja dulu, aman.
 
 ```
 ? Upload your SSH public key to your GitHub account? /home/hendri/.ssh/id_ed25519.pub
@@ -221,6 +236,25 @@ Sudah authenticated dan siap dipakai.
 
 ---
 
+**Sebelum `git add .`: buat `.gitignore` dulu**
+
+`git add .` mengambil **semua** file di folder. Kalau di dalamnya ada password Wi-Fi atau API key, dan repo-nya public, semua orang bisa membacanya. File yang tidak boleh ikut ditulis di `.gitignore`.
+
+Untuk project ESP32, pisahkan dulu password ke file `secrets.h`, lalu isi `.gitignore` seperti ini:
+
+```
+secrets.h
+build/
+.pio/
+```
+
+Cek dengan `git status` sebelum commit. Kalau `secrets.h` tidak muncul di daftar, berarti aman.
+
+> ⚠️ **Password telanjur ter-push?**
+> Segera ganti password-nya. Menghapus file saja tidak cukup, karena isinya masih ada di riwayat commit.
+
+---
+
 **Setelah itu, workflow buat repo baru jadi semudah ini:**
 
 ```bash
@@ -247,12 +281,13 @@ Satu perintah `gh repo create` — repo otomatis terbuat di GitHub dan langsung 
 > ```
 > Solusinya jalankan `gh auth login` dulu, baru ulangi perintah `gh repo create`.
 
-**Contoh nyata** — kamu punya folder `esp32-sensor-suhu`:
+**Contoh nyata** — kamu punya folder `esp32-sensor-suhu`, dan `.gitignore`-nya sudah dibuat:
 
 ```bash
 cd esp32-sensor-suhu
 git init
 git add .
+git status                # pastikan secrets.h tidak ikut
 git commit -m "first commit"
 gh repo create esp32-sensor-suhu --public --source=. --push
 ```
@@ -308,9 +343,11 @@ Pastikan semua perubahan sudah ter-push sebelum pergi.
 **🏫 Di komputer kampus — pertama kali (belum pernah clone di sini):**
 
 ```bash
-git clone https://github.com/usernamekamu/nama-repo.git
+git clone git@github.com:usernamekamu/nama-repo.git
 cd nama-repo
 ```
+
+Alamat `git@github.com:...` ini memakai SSH key, jadi komputer kampus juga harus sudah punya SSH key sendiri (lihat [bagian 2](#2-generate-credential-github)). Kalau waktu `gh auth login` kamu memilih HTTPS, pakai alamat `https://github.com/usernamekamu/nama-repo.git`.
 
 Lanjut kerja seperti biasa.
 
@@ -410,27 +447,30 @@ Ini contoh output yang bikin bingung — sekilas terlihat sudah benar, tapi tern
 ```
 hendri@my-pi5-athome:~ $ cat ~/.gitconfig
 [user]
-    email = hendrieepis@gmail.com
+    email = emailkamu@gmail.com
     name = Hendri
 hendri@my-pi5-athome:~ $
 ```
 
-Nah ketahuan — `user.email` dan `user.name` sudah ada, tapi `init.defaultBranch` belum. Jadi warning branch name itu akan terus muncul tiap `git init` buat repo baru. Padahal sudah merasa setup-nya beres. Frustrasi kan?
+Nah ketahuan — `user.email` dan `user.name` sudah ada, tapi `init.defaultBranch` dan `pull.rebase` belum. Jadi warning branch name itu akan terus muncul tiap `git init` buat repo baru. Padahal sudah merasa setup-nya beres. Frustrasi kan?
 
-Fix-nya tambahkan satu baris ini:
+Fix-nya tambahkan dua baris ini:
 
 ```bash
 git config --global init.defaultBranch main
+git config --global pull.rebase false
 ```
 
 Cek lagi sampai hasilnya seperti ini — baru beres permanent:
 
 ```
 [user]
-    email = hendrieepis@gmail.com
+    email = emailkamu@gmail.com
     name = Hendri
 [init]
     defaultBranch = main
+[pull]
+    rebase = false
 ```
 
 ---
@@ -448,6 +488,12 @@ Cek lagi sampai hasilnya seperti ini — baru beres permanent:
 ```bash
 git pull origin main
 git push origin main
+```
+
+Kalau `git pull` malah berhenti dengan pesan `Need to specify how to reconcile divergent branches`, berarti `pull.rebase` belum di-set di komputer ini. Jalankan sekali, lalu ulangi pull dan push:
+
+```bash
+git config --global pull.rebase false
 ```
 
 ---
@@ -483,8 +529,10 @@ git push origin main
 ### Buat repo baru
 
 ```bash
+# buat .gitignore dulu, supaya file rahasia tidak ikut
 git init
 git add .
+git status
 git commit -m "first commit"
 gh repo create nama-repo --public --source=. --push
 ```
