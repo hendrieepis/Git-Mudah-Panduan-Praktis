@@ -553,6 +553,10 @@ git log --oneline -5      # lihat 5 commit terakhir
 cat ~/.gitconfig          # lihat konfigurasi git global
 ```
 
+### Proyek lanjutan
+
+- [Git-OTA](https://github.com/hendrieepis/Git-OTA): update ESP32 lewat Wi-Fi dari GitHub Releases, tanpa kabel USB
+
 ---
 
 > **Tips terakhir:** Git itu seperti save game. `commit` = save, `push` = upload ke cloud, `pull` = download save terbaru. Biasakan push setiap selesai sesi kerja, dan pull setiap mulai sesi baru — di komputer manapun.
