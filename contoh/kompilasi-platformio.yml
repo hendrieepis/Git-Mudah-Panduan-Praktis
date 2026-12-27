@@ -1,0 +1,20 @@
+# Simpan di proyek kalian sebagai .github/workflows/kompilasi.yml
+# Untuk proyek ESP32 dengan PlatformIO (kode di src/, contoh password di src/secrets.example.h)
+name: Kompilasi
+on: [push]
+
+jobs:
+  kompilasi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install platformio intelhex
+      - run: cp src/secrets.example.h src/secrets.h
+      - run: pio run
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: .pio/build/*/firmware.bin

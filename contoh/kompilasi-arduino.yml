@@ -1,0 +1,23 @@
+# Simpan di proyek kalian sebagai .github/workflows/kompilasi.yml
+# Untuk proyek ESP32 dengan Arduino IDE (.ino dan secrets.example.h di folder utama)
+# Nama repo harus sama dengan nama file .ino
+name: Kompilasi
+on: [push]
+
+jobs:
+  kompilasi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cp secrets.example.h secrets.h
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: esp32:esp32:esp32
+          platforms: |
+            - name: esp32:esp32
+              source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          libraries: |
+            - name: Adafruit SSD1306
+              version: 2.5.18
+          sketch-paths: |
+            - ./
