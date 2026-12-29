@@ -2,6 +2,61 @@
 
 > Panduan ini fokus ke workflow sehari-hari: setup sekali, pakai terus. Tidak perlu hafal semua perintah git — cukup yang sering dipakai.
 
+![Git dan GitHub dari nol, tanpa folder final_fix_banget](gambar/git-dari-nol.png)
+
+Pernah punya folder seperti ini?
+
+```
+lampu_final.zip
+lampu_final_fix.zip
+lampu_final_fix_banget.zip
+```
+
+Pas mau upload ke ESP32, malah bingung sendiri. **Yang terbaru itu yang mana?**
+
+Atau ini: semalam di rumah kodenya sudah jalan. Sampai di kampus, yang ada malah versi minggu lalu. Flashdisknya? Ketinggalan.
+
+## Kenapa ini menarik?
+
+- **Foldernya cukup satu.** Semua versi lama tetap tersimpan di dalamnya.
+- **Lanjut kerja di komputer mana pun**, tanpa flashdisk.
+- **Push tanpa ditanya password** setiap kali.
+- **Repo baru cukup satu perintah**, tanpa bolak-balik ke browser.
+
+## Masalahnya: file yang dikirim-kirim itu saling timpa
+
+- **Saling timpa.** Kamu menambah sensor, temanmu menambah layar, di file yang sama. Begitu file temanmu yang dipakai, kerjaanmu hilang.
+- **Tidak ada jejak.** Kemarin jalan, hari ini mati. Siapa yang mengubah, dan apa yang diubah?
+- **Digabung di malam terakhir.** Semuanya baru ketahuan bentrok waktu besok sudah dikumpulkan.
+
+## Cara yang biasa dipakai
+
+| Cara | Bagusnya | Kurangnya |
+|--------|------|-----------|
+| Flashdisk | tidak perlu internet | ketinggalan, hilang, dan versinya tidak jelas |
+| Kirim zip lewat WhatsApp | semua orang bisa | filenya banyak, tidak tahu mana yang terbaru |
+| Google Drive atau sejenisnya | sinkron otomatis, cocok untuk dokumen | kurang cocok untuk kode: susah melihat baris mana yang berubah dan kenapa |
+| **Git dan GitHub** | setiap perubahan ada catatannya, dan bisa digabung | perlu belajar dulu di awal |
+
+## Idenya: satu tempat bertemu, semua komputer mengambil dari situ
+
+```mermaid
+flowchart TD
+  A["Komputer di rumah"] -->|git push| G["GitHub"]
+  G -->|git pull| B["Komputer di kampus"]
+  B -->|git push| G
+  G -->|git pull| A
+```
+
+Di dalam satu komputer, urutannya begini:
+
+```mermaid
+flowchart TD
+  A["Ubah file"] -->|git add| B["Dipilih untuk disimpan"]
+  B -->|git commit| C["Tersimpan di komputer, ada catatannya"]
+  C -->|git push| D["Sampai di GitHub"]
+```
+
 ---
 
 ## Kenapa Panduan Ini Ada
@@ -26,6 +81,19 @@ Panduan ini adalah kumpulan hal-hal yang **harusnya diketahui dari awal** — su
 4. [Kerja di Banyak Komputer](#4-kerja-di-banyak-komputer)
 5. [Troubleshooting Umum](#5-troubleshooting-umum)
 6. [Referensi Cepat](#6-referensi-cepat)
+7. [Tantangan: Pura-pura Punya Dua Komputer](#7-tantangan-pura-pura-punya-dua-komputer)
+8. [Lanjut ke Mana?](#8-lanjut-ke-mana)
+
+---
+
+## Yang Disiapkan
+
+| Yang perlu ada | Cara mengeceknya |
+|--------|------|
+| Git | ketik `git --version`. Belum ada? Pasang dari [git-scm.com](https://git-scm.com/downloads) |
+| Akun GitHub | daftar gratis di [github.com](https://github.com/signup) |
+| Terminal | di Windows, pakai **Git Bash**, ikut terpasang bersama Git |
+| VSCode | opsional, untuk [bagian 3](#3-buat-repo-baru--dari-vscode-sampai-nemu-gh) |
 
 ---
 
@@ -553,9 +621,80 @@ git log --oneline -5      # lihat 5 commit terakhir
 cat ~/.gitconfig          # lihat konfigurasi git global
 ```
 
-### Proyek lanjutan
+---
 
-- [Git-OTA](https://github.com/hendrieepis/Git-OTA): update ESP32 lewat Wi-Fi dari GitHub Releases, tanpa kabel USB
+## 7. Tantangan: Pura-pura Punya Dua Komputer
+
+Error `fetch first` paling enak dipelajari waktu tidak ada yang dipertaruhkan. Kita bikin sengaja, di satu komputer, dengan dua folder.
+
+**Langkah 1: buat repo latihan ("rumah")**
+
+```bash
+mkdir latihan-git
+cd latihan-git
+git init
+echo "# Latihan" > README.md
+git add .
+git commit -m "awal"
+gh repo create latihan-git --private --source=. --push
+cd ..
+```
+
+**Langkah 2: clone ke folder kedua ("kampus"), lalu push dari situ**
+
+```bash
+gh repo clone latihan-git latihan-kampus
+cd latihan-kampus
+echo "dari kampus" > kampus.txt
+git add .
+git commit -m "dari kampus"
+git push
+cd ..
+```
+
+**Langkah 3: kembali ke "rumah", sengaja lupa pull**
+
+```bash
+cd latihan-git
+echo "dari rumah" > rumah.txt
+git add .
+git commit -m "dari rumah"
+git push
+```
+
+Hasilnya ditolak, dan memang itu yang kita cari:
+
+```
+! [rejected]        main -> main (fetch first)
+```
+
+**Langkah 4: bereskan**
+
+```bash
+git pull --no-edit
+git push
+```
+
+**Berhasil kalau** di folder `latihan-git` sekarang ada `rumah.txt` **dan** `kampus.txt`. Tidak ada yang hilang.
+
+> **Kenapa bisa digabung otomatis?**
+> Karena yang diubah file yang berbeda. Mau lebih menantang? Jalankan `git pull` di kedua folder dulu, lalu ulangi langkah 2 sampai 4, tapi kali ini ubah **baris yang sama** di `README.md`. Itu namanya conflict. Pilih isi yang benar, hapus tanda `<<<<<<<`, `=======`, dan `>>>>>>>`, lalu `git add .`, `git commit --no-edit`, dan `git push`.
+
+---
+
+## 8. Lanjut ke Mana?
+
+Versi videonya ada di playlist [belajar-github](https://www.youtube.com/playlist?list=PLVjcIQtGWufE). Panduan ini paling cocok dengan episode 1 dan 2. Setelah itu, ada proyek yang bisa langsung dicoba:
+
+| Ceritanya | Repo |
+|--------|------|
+| Lampunya di atas tiang, programnya salah | [Git-OTA](https://github.com/hendrieepis/Git-OTA): update ESP32 lewat Wi-Fi dari GitHub Releases, tanpa kabel USB |
+| Lampunya mati tengah malam | [unit-test-esp32](https://github.com/hendrieepis/unit-test-esp32): cek program di laptop, sebelum dipasang |
+| Semua uji lolos, penggunanya masih kesal | [data-lapangan-esp32](https://github.com/hendrieepis/data-lapangan-esp32): alat melapor ke Google Sheets |
+| Ganti ke ESP32-C6, restart terus | [satu-kode-banyak-esp32](https://github.com/hendrieepis/satu-kode-banyak-esp32): satu program untuk banyak papan |
+| Sudah dibetulkan, banjir lagi | [RelayAman](https://github.com/hendrieepis/RelayAman): membuat library sendiri |
+
+Contoh file untuk kompilasi otomatis (episode 6) ada di folder [`contoh/`](contoh).
 
 ---
 
