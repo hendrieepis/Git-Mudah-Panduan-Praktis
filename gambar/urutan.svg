@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Ubah file, git add, git commit, git push">
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff4dc"/></marker></defs>
+<rect width="1200" height="300" rx="28" fill="#1b2850"/>
+<rect x="30" y="120" width="240" height="120" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="150.0" y="175" font-size="24" font-weight="700">1. Ubah file</text><text x="150.0" y="205" font-size="20">di folder kamu</text></g>
+<rect x="330" y="120" width="240" height="120" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="450.0" y="175" font-size="24" font-weight="700">2. Dipilih</text><text x="450.0" y="205" font-size="20">siap disimpan</text></g>
+<rect x="630" y="120" width="240" height="120" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="750.0" y="175" font-size="24" font-weight="700">3. Tersimpan</text><text x="750.0" y="205" font-size="20">ada catatannya</text></g>
+<rect x="930" y="120" width="240" height="120" rx="18" fill="#52d3a2"/><g text-anchor="middle" fill="#1c2b33"><text x="1050.0" y="175" font-size="24" font-weight="700">4. Di GitHub</text><text x="1050.0" y="205" font-size="20">aman di internet</text></g>
+<path d="M274 180H322" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<text x="300" y="105" text-anchor="middle" font-size="20" fill="#ffb238">git add</text>
+<path d="M574 180H622" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<text x="600" y="105" text-anchor="middle" font-size="20" fill="#ffb238">git commit</text>
+<path d="M874 180H922" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<text x="900" y="105" text-anchor="middle" font-size="20" fill="#ffb238">git push</text>
+</svg>

@@ -1,0 +1,9 @@
+.wy-side-nav-search, .wy-nav-top { background: #1f5a58; }
+.wy-nav-side { background: #1b2850; }
+.wy-menu-vertical li.current a { color: #1c2b33; }
+.wy-nav-content { max-width: 860px; }
+.wy-table-responsive table td, .wy-table-responsive table th { white-space: normal; }
+.rst-content img { border-radius: 14px; }
+.rst-content a.tombol { display: inline-block; background: #ffb238; color: #1c2b33; font-weight: bold; padding: 12px 22px; border-radius: 10px; }
+.rst-content a.tombol:hover { background: #ffc566; }
+.rst-content details { margin-bottom: 24px; }

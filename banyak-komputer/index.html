@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/Git-Mudah-Panduan-Praktis/banyak-komputer/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>4. Banyak komputer - Git Mudah</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "4. Banyak komputer";
+        var mkdocs_page_input_path = "banyak-komputer.md";
+        var mkdocs_page_url = "/Git-Mudah-Panduan-Praktis/banyak-komputer/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Git Mudah
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../setup/">1. Setup awal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ssh/">2. Credential GitHub</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../repo-baru/">3. Repo baru</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">4. Banyak komputer</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#pola-dasar-wajib-diingat">Pola dasar — wajib diingat</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#skenario-lengkap">Skenario lengkap</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#apa-yang-terjadi-kalau-lupa-pull">Apa yang terjadi kalau lupa pull?</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">5. Troubleshooting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../referensi/">6. Referensi cepat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">7. Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../lanjut/">8. Lanjut ke mana?</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Git Mudah</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">4. Banyak komputer</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="4-kerja-di-banyak-komputer">4. Kerja di Banyak Komputer</h1>
+<p>Ini skenario yang sangat umum, dan kalau belum tahu caranya bisa bikin frustrasi.</p>
+<p>Misalnya kamu mulai project di <strong>Pi rumah</strong>, sudah lumayan jauh progressnya. Besok berangkat kampus, mau lanjut kerja di sana. Bagaimana caranya supaya kerjaan di rumah bisa dilanjut di kampus — tanpa copy-paste lewat flashdisk atau kirim file lewat WhatsApp?</p>
+<p>Jawabannya: <strong>push dulu sebelum pergi, pull dulu sebelum mulai</strong>.</p>
+<h2 id="pola-dasar-wajib-diingat">Pola dasar — wajib diingat</h2>
+<pre><code>Mau mulai kerja  →  git pull
+Selesai kerja    →  git add . &amp;&amp; git commit -m &quot;pesan&quot; &amp;&amp; git push
+</code></pre>
+<h2 id="skenario-lengkap">Skenario lengkap</h2>
+<p><strong>Situasi:</strong></p>
+<ul>
+<li>🏠 Single Board Computer (Raspberry Pi 5) di rumah — selanjutnya disebut <strong>Pi5</strong> — tempat kamu mulai project</li>
+<li>🏫 Komputer di kampus → mau lanjut kerja di sana</li>
+</ul>
+<hr />
+<p><strong>🏠 Di Pi5 rumah — sebelum berangkat kampus:</strong></p>
+<pre><code class="language-bash">git add .
+git commit -m &quot;progress: selesai bagian sensor DHT22&quot;
+git push origin main
+</code></pre>
+<p>Pastikan semua perubahan sudah ter-push sebelum pergi.</p>
+<hr />
+<p><strong>🏫 Di komputer kampus — pertama kali (belum pernah clone di sini):</strong></p>
+<pre><code class="language-bash">git clone git@github.com:usernamekamu/nama-repo.git
+cd nama-repo
+</code></pre>
+<p>Alamat <code>git@github.com:...</code> ini memakai SSH key, jadi komputer kampus juga harus sudah punya SSH key sendiri (lihat <a href="../ssh/">bagian 2</a>). Kalau waktu <code>gh auth login</code> kamu memilih HTTPS, pakai alamat <code>https://github.com/usernamekamu/nama-repo.git</code>.</p>
+<p>Lanjut kerja seperti biasa.</p>
+<hr />
+<p><strong>🏫 Di komputer kampus — sudah pernah clone sebelumnya:</strong></p>
+<pre><code class="language-bash">cd nama-repo
+git pull origin main
+</code></pre>
+<p>Selalu pull dulu sebelum mulai kerja, untuk mengambil perubahan terbaru dari Pi5.</p>
+<hr />
+<p><strong>🏫 Di komputer kampus — setelah selesai kerja:</strong></p>
+<pre><code class="language-bash">git add .
+git commit -m &quot;tambah kalibrasi sensor di lab kampus&quot;
+git push origin main
+</code></pre>
+<hr />
+<p><strong>🏠 Balik ke Pi5 rumah:</strong></p>
+<pre><code class="language-bash">cd nama-repo
+git pull origin main
+</code></pre>
+<p>Semua perubahan dari kampus langsung tersync ke Pi5.</p>
+<hr />
+<h2 id="apa-yang-terjadi-kalau-lupa-pull">Apa yang terjadi kalau lupa pull?</h2>
+<p>Kalau kamu edit file di rumah <strong>tanpa pull dulu</strong> setelah kerja di kampus, saat push akan muncul error:</p>
+<pre><code>! [rejected] main -&gt; main (fetch first)
+error: failed to push some refs
+</code></pre>
+<p>Artinya GitHub punya commit yang belum ada di komputermu. Solusinya:</p>
+<pre><code class="language-bash">git pull origin main   # sync dulu
+# kalau ada conflict, selesaikan dulu
+git push origin main   # baru push
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../repo-baru/" class="btn btn-neutral float-left" title="3. Repo baru"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../masalah/" class="btn btn-neutral float-right" title="5. Troubleshooting">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/Git-Mudah-Panduan-Praktis" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../repo-baru/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../masalah/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

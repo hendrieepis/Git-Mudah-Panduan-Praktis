@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/Git-Mudah-Panduan-Praktis/masalah/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>5. Troubleshooting - Git Mudah</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "5. Troubleshooting";
+        var mkdocs_page_input_path = "masalah.md";
+        var mkdocs_page_url = "/Git-Mudah-Panduan-Praktis/masalah/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Git Mudah
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../setup/">1. Setup awal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ssh/">2. Credential GitHub</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../repo-baru/">3. Repo baru</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../banyak-komputer/">4. Banyak komputer</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">5. Troubleshooting</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#error-author-identity-unknown">❌ Error: "Author identity unknown"</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#push-ditolak-fetch-first">❌ Push ditolak: "fetch first"</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../referensi/">6. Referensi cepat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">7. Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../lanjut/">8. Lanjut ke mana?</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Git Mudah</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">5. Troubleshooting</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="5-troubleshooting-umum">5. Troubleshooting Umum</h1>
+<h2 id="error-author-identity-unknown">❌ Error: "Author identity unknown"</h2>
+<p>Ini yang sering bikin bingung pertama kali, tiba-tiba muncul pas mau commit:</p>
+<pre><code>Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email &quot;you@example.com&quot;
+  git config --global user.name &quot;Your Name&quot;
+
+fatal: unable to auto-detect email address (got 'hendri@my-pi5-athome.(none)')
+</code></pre>
+<p><strong>Penyebab:</strong> Git belum tahu siapa kamu di komputer ini.</p>
+<p><strong>Solusi:</strong></p>
+<pre><code class="language-bash">git config --global user.email &quot;emailkamu@gmail.com&quot;
+git config --global user.name &quot;Nama Kamu&quot;
+</code></pre>
+<p><strong>Kalau masih muncul di repo berikutnya</strong>, kemungkinannya dua:</p>
+<ul>
+<li>Ada typo waktu setup pertama kali</li>
+<li>Waktu setup pakai <code>--local</code> bukan <code>--global</code> tanpa sadar, jadi hanya berlaku di repo itu saja</li>
+</ul>
+<p>Cek dulu:</p>
+<pre><code class="language-bash">cat ~/.gitconfig
+</code></pre>
+<p>Ini contoh output yang bikin bingung — sekilas terlihat sudah benar, tapi ternyata ada yang kurang:</p>
+<pre><code>hendri@my-pi5-athome:~ $ cat ~/.gitconfig
+[user]
+    email = emailkamu@gmail.com
+    name = Hendri
+hendri@my-pi5-athome:~ $
+</code></pre>
+<p>Nah ketahuan — <code>user.email</code> dan <code>user.name</code> sudah ada, tapi <code>init.defaultBranch</code> dan <code>pull.rebase</code> belum. Jadi warning branch name itu akan terus muncul tiap <code>git init</code> buat repo baru. Padahal sudah merasa setup-nya beres. Frustrasi kan?</p>
+<p>Fix-nya tambahkan dua baris ini:</p>
+<pre><code class="language-bash">git config --global init.defaultBranch main
+git config --global pull.rebase false
+</code></pre>
+<p>Cek lagi sampai hasilnya seperti ini — baru beres permanent:</p>
+<pre><code>[user]
+    email = emailkamu@gmail.com
+    name = Hendri
+[init]
+    defaultBranch = main
+[pull]
+    rebase = false
+</code></pre>
+<hr />
+<h2 id="push-ditolak-fetch-first">❌ Push ditolak: "fetch first"</h2>
+<pre><code>! [rejected] main -&gt; main (fetch first)
+</code></pre>
+<p><strong>Penyebab:</strong> Remote punya commit yang belum ada di lokal. Biasanya karena kerja di komputer lain tapi lupa push, atau push dari tempat lain tapi lupa pull di sini.</p>
+<p><strong>Solusi:</strong></p>
+<pre><code class="language-bash">git pull origin main
+git push origin main
+</code></pre>
+<p>Kalau <code>git pull</code> malah berhenti dengan pesan <code>Need to specify how to reconcile divergent branches</code>, berarti <code>pull.rebase</code> belum di-set di komputer ini. Jalankan sekali, lalu ulangi pull dan push:</p>
+<pre><code class="language-bash">git config --global pull.rebase false
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../banyak-komputer/" class="btn btn-neutral float-left" title="4. Banyak komputer"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../referensi/" class="btn btn-neutral float-right" title="6. Referensi cepat">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/Git-Mudah-Panduan-Praktis" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../banyak-komputer/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../referensi/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

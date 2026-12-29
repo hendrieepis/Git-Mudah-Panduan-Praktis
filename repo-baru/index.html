@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="id" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://hendrieepis.github.io/Git-Mudah-Panduan-Praktis/repo-baru/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>3. Repo baru - Git Mudah</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../gaya.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "3. Repo baru";
+        var mkdocs_page_input_path = "repo-baru.md";
+        var mkdocs_page_url = "/Git-Mudah-Panduan-Praktis/repo-baru/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> Git Mudah
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Telusuri dokumen" aria-label="Telusuri dokumen" title="Ketik istilah pencarian di sini" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu navigasi">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Kenapa menarik</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../persiapan/">Yang disiapkan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../setup/">1. Setup awal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ssh/">2. Credential GitHub</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">3. Repo baru</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#awalnya-cara-resmi-dari-github">Awalnya: cara resmi dari GitHub</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ketemu-jalan-pintas-pertama-vscode">Ketemu jalan pintas pertama: VSCode</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tapi-ternyata-masih-ada-yang-lebih-simpel-gh">Tapi ternyata masih ada yang lebih simpel: gh</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../banyak-komputer/">4. Banyak komputer</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../masalah/">5. Troubleshooting</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../referensi/">6. Referensi cepat</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tantangan/">7. Tantangan</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../lanjut/">8. Lanjut ke mana?</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Menu navigasi seluler">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Git Mudah</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Dokumen"></a></li>
+      <li class="breadcrumb-item active">3. Repo baru</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="3-buat-repo-baru-dari-vscode-sampai-nemu-gh">3. Buat Repo Baru — Dari VSCode sampai Nemu <code>gh</code></h1>
+<h2 id="awalnya-cara-resmi-dari-github">Awalnya: cara resmi dari GitHub</h2>
+<p>Waktu pertama kali mau push repo baru, GitHub sendiri yang kasih instruksi ini:</p>
+<pre><code class="language-bash">echo &quot;# nama-repo&quot; &gt;&gt; README.md
+git init
+git add README.md
+git commit -m &quot;first commit&quot;
+git branch -M main
+git remote add origin git@github.com:usernamekamu/nama-repo.git
+git push -u origin main
+</code></pre>
+<p>Tapi sebelum bisa jalankan itu semua, kamu harus buka browser dulu — login GitHub, klik "New repository", isi nama repo, klik Create, copy SSH URL-nya, balik ke terminal, paste ke <code>git remote add origin</code>. Baru deh jalankan perintah di atas.</p>
+<p>Ribet? Iya. Tapi ya itulah cara "resminya" — dan hampir semua tutorial di internet masih mengajarkan cara ini sampai sekarang.</p>
+<hr />
+<h2 id="ketemu-jalan-pintas-pertama-vscode">Ketemu jalan pintas pertama: VSCode</h2>
+<p>Sampai ketemu solusi yang lebih praktis: <strong>VSCode</strong>. Setelah <code>git init</code>, <code>git add .</code>, <code>git commit</code>, tinggal jalankan:</p>
+<pre><code class="language-bash">code .
+</code></pre>
+<p>Masuk VSCode, klik icon Source Control (icon bercabang di sidebar kiri), lalu klik <strong>Publish to GitHub</strong>. Nanti muncul pilihan nama repo (biasanya diambil otomatis dari nama folder) dan opsi public atau private. Klik, selesai — repo langsung terbuat dan ter-push.</p>
+<p>Lumayan praktis. Tidak perlu buka browser, tidak perlu copy-paste URL.</p>
+<hr />
+<h2 id="tapi-ternyata-masih-ada-yang-lebih-simpel-gh">Tapi ternyata masih ada yang lebih simpel: <code>gh</code></h2>
+<p>Masalahnya, pakai VSCode berarti harus switch dulu dari terminal ke GUI, hanya untuk satu langkah itu saja. Kalau lagi asyik di terminal, ini sedikit ganggu flow.</p>
+<p>Ternyata ada tool namanya <strong>GitHub CLI</strong> (<code>gh</code>) yang melakukan hal yang sama persis seperti yang VSCode lakukan di balik layar — tapi langsung dari terminal, tanpa buka VSCode atau browser sama sekali.</p>
+<p><strong>Install sekali:</strong></p>
+<pre><code class="language-bash">sudo apt install gh                  # Linux (Debian, Ubuntu, Raspberry Pi OS)
+winget install --id GitHub.cli       # Windows
+brew install gh                      # macOS
+</code></pre>
+<p>Di Windows, tutup lalu buka lagi terminalnya setelah instalasi, supaya perintah <code>gh</code> dikenali.</p>
+<p><strong>Login <code>gh</code> sekali:</strong></p>
+<pre><code class="language-bash">gh auth login
+</code></pre>
+<p>Nanti muncul prompt interaktif seperti ini — gunakan tombol panah untuk navigasi, Enter untuk pilih:</p>
+<pre><code>? What account do you want to log into?
+&gt; GitHub.com
+  GitHub Enterprise Server
+</code></pre>
+<p>Pilih <code>GitHub.com</code>.</p>
+<pre><code>? What is your preferred protocol for Git operations on this host?
+&gt; HTTPS
+  SSH
+</code></pre>
+<p>Pilih <code>SSH</code> kalau kamu sudah punya SSH key (disarankan, lihat <a href="../ssh/">bagian 2</a>). Kalau belum yakin, pilih <code>HTTPS</code> saja dulu, aman.</p>
+<pre><code>? Upload your SSH public key to your GitHub account? /home/hendri/.ssh/id_ed25519.pub
+</code></pre>
+<p>Kalau muncul ini (berarti SSH key sudah ada), tekan Enter untuk upload otomatis ke GitHub.</p>
+<pre><code>? Title for your SSH key: GitHub CLI
+</code></pre>
+<p>Ini nama label SSH key-nya di GitHub. Biarkan default, tekan Enter.</p>
+<pre><code>? How would you like to authenticate GitHub CLI?
+&gt; Login with a web browser
+  Paste an authentication token
+</code></pre>
+<p>Pilih <code>Login with a web browser</code>.</p>
+<p>Terminal akan menampilkan <strong>kode 8 karakter</strong>:</p>
+<pre><code>! First copy your one-time code: E234-28DC
+Press Enter to open github.com in your browser...
+</code></pre>
+<p>Tekan Enter, browser otomatis terbuka ke <strong>github.com/login/device</strong>. Masukkan kodenya, klik Authorize. Balik ke terminal — kalau sukses muncul:</p>
+<pre><code>✓ Authentication complete.
+✓ Configured git protocol
+✓ SSH key already existed on your GitHub account: /home/hendri/.ssh/id_ed25519.pub
+✓ Logged in as usernamekamu
+</code></pre>
+<p>Sudah authenticated dan siap dipakai.</p>
+<hr />
+<p><strong>Sebelum <code>git add .</code>: buat <code>.gitignore</code> dulu</strong></p>
+<p><code>git add .</code> mengambil <strong>semua</strong> file di folder. Kalau di dalamnya ada password Wi-Fi atau API key, dan repo-nya public, semua orang bisa membacanya. File yang tidak boleh ikut ditulis di <code>.gitignore</code>.</p>
+<p>Untuk project ESP32, pisahkan dulu password ke file <code>secrets.h</code>, lalu isi <code>.gitignore</code> seperti ini:</p>
+<pre><code>secrets.h
+build/
+.pio/
+</code></pre>
+<p>Cek dengan <code>git status</code> sebelum commit. Kalau <code>secrets.h</code> tidak muncul di daftar, berarti aman.</p>
+<blockquote>
+<p>⚠️ <strong>Password telanjur ter-push?</strong>
+Segera ganti password-nya. Menghapus file saja tidak cukup, karena isinya masih ada di riwayat commit.</p>
+</blockquote>
+<hr />
+<p><strong>Setelah itu, workflow buat repo baru jadi semudah ini:</strong></p>
+<pre><code class="language-bash">git init
+git add .
+git commit -m &quot;first commit&quot;
+gh repo create nama-repo --public --source=. --push
+</code></pre>
+<p>Satu perintah <code>gh repo create</code> — repo otomatis terbuat di GitHub dan langsung ter-push.</p>
+<blockquote>
+<p>⚠️ <strong>Jangan sampai kebalik urutannya!</strong>
+<code>gh repo create --push</code> butuh minimal satu commit. Kalau dipanggil sebelum <code>git commit</code>, akan error:</p>
+<pre><code>`--push` enabled but no commits found
+</code></pre>
+<p>Selalu pastikan sudah <code>git commit</code> dulu sebelum <code>gh repo create</code>.</p>
+<p>⚠️ <strong><code>gh auth login</code> harus dilakukan di tiap komputer baru</strong>
+Sama seperti <code>git config --global</code>, login <code>gh</code> tidak otomatis tersync ke komputer lain. Kalau lupa login dan langsung jalankan <code>gh repo create</code>, akan muncul:</p>
+<pre><code>HTTP 401: Requires authentication
+Try authenticating with:  gh auth login
+</code></pre>
+<p>Solusinya jalankan <code>gh auth login</code> dulu, baru ulangi perintah <code>gh repo create</code>.</p>
+</blockquote>
+<p><strong>Contoh nyata</strong> — kamu punya folder <code>esp32-sensor-suhu</code>, dan <code>.gitignore</code>-nya sudah dibuat:</p>
+<pre><code class="language-bash">cd esp32-sensor-suhu
+git init
+git add .
+git status                # pastikan secrets.h tidak ikut
+git commit -m &quot;first commit&quot;
+gh repo create esp32-sensor-suhu --public --source=. --push
+</code></pre>
+<p>Kalau sukses, output-nya seperti ini:</p>
+<pre><code>✓ Created repository usernamekamu/esp32-sensor-suhu on GitHub
+  https://github.com/usernamekamu/esp32-sensor-suhu
+✓ Added remote git@github.com:usernamekamu/esp32-sensor-suhu.git
+✓ Pushed commits to git@github.com:usernamekamu/esp32-sensor-suhu.git
+</code></pre>
+<p>Repo sudah online dan tidak perlu <code>git push</code> lagi — sudah ter-push sekaligus.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Navigasi Footer">
+        <a href="../ssh/" class="btn btn-neutral float-left" title="2. Credential GitHub"><span class="icon icon-circle-arrow-left"></span> Sebelumnya</a>
+        <a href="../banyak-komputer/" class="btn btn-neutral float-right" title="4. Banyak komputer">Selanjutnya <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Dibangun dengan <a href="https://www.mkdocs.org/">MkDocs</a> menggunakan <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> yang disediakan oleh <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versi">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/hendrieepis/Git-Mudah-Panduan-Praktis" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../ssh/" style="color: #fcfcfc">&laquo; Sebelumnya</a></span>
+    
+    
+      <span><a href="../banyak-komputer/" style="color: #fcfcfc">Selanjutnya &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
