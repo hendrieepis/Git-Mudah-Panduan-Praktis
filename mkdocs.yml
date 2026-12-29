@@ -1,0 +1,24 @@
+site_name: Git Mudah
+site_url: https://hendrieepis.github.io/Git-Mudah-Panduan-Praktis/
+site_description: Panduan praktis Git dan GitHub untuk mahasiswa
+repo_url: https://github.com/hendrieepis/Git-Mudah-Panduan-Praktis
+edit_uri: ""
+theme:
+  name: readthedocs
+  locale: id
+  navigation_depth: 3
+extra_css: [gaya.css]
+markdown_extensions: [admonition, attr_list, md_in_html]
+validation:
+  anchors: warn
+nav:
+  - "Kenapa menarik": index.md
+  - "Yang disiapkan": persiapan.md
+  - "1. Setup awal": setup.md
+  - "2. Credential GitHub": ssh.md
+  - "3. Repo baru": repo-baru.md
+  - "4. Banyak komputer": banyak-komputer.md
+  - "5. Troubleshooting": masalah.md
+  - "6. Referensi cepat": referensi.md
+  - "7. Tantangan": tantangan.md
+  - "8. Lanjut ke mana?": lanjut.md

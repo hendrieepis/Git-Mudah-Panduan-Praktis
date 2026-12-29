@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Komputer di rumah dan di kampus sama-sama push dan pull ke GitHub">
+<defs><marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff4dc"/></marker></defs>
+<rect width="1200" height="330" rx="28" fill="#1b2850"/>
+<rect x="40" y="100" width="300" height="130" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="190.0" y="160" font-size="24" font-weight="700">Komputer rumah</text><text x="190.0" y="190" font-size="20">kerja malam</text></g>
+<rect x="450" y="100" width="300" height="130" rx="18" fill="#52d3a2"/><g text-anchor="middle" fill="#1c2b33"><text x="600.0" y="160" font-size="24" font-weight="700">GitHub</text><text x="600.0" y="190" font-size="20">tempat bertemu</text></g>
+<rect x="860" y="100" width="300" height="130" rx="18" fill="#fff4dc"/><g text-anchor="middle" fill="#1c2b33"><text x="1010.0" y="160" font-size="24" font-weight="700">Komputer kampus</text><text x="1010.0" y="190" font-size="20">lanjut paginya</text></g>
+<path d="M344 140H442" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<path d="M446 192H348" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<path d="M856 140H758" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<path d="M754 192H852" fill="none" stroke="#fff4dc" stroke-width="5" marker-end="url(#p)"/>
+<text x="394" y="122" text-anchor="middle" font-size="20" fill="#fff4dc">git push</text>
+<text x="394" y="226" text-anchor="middle" font-size="20" fill="#fff4dc">git pull</text>
+<text x="806" y="122" text-anchor="middle" font-size="20" fill="#fff4dc">git push</text>
+<text x="806" y="226" text-anchor="middle" font-size="20" fill="#fff4dc">git pull</text>
+</svg>

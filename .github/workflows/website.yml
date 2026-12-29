@@ -1,0 +1,19 @@
+name: Website
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", "mkdocs.yml", ".github/workflows/website.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tayang:
+    if: github.repository == 'hendrieepis/Git-Mudah-Panduan-Praktis'  # salinan repo ini tidak ikut menayangkan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "mkdocs[i18n]==1.6.1"
+      - run: mkdocs gh-deploy --force --strict
